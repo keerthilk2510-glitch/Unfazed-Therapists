@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const c = require('../controllers/schedulingController');
+const auth = require('../middleware/authMiddleware');
+router.get('/availability', auth, c.getAvailability);
+router.put('/availability', auth, c.updateAvailability);
+router.get('/slots', c.openSlots);
+router.post('/book', c.book);
+router.get('/sessions', auth, c.listSessions);
+router.patch('/sessions/:id', auth, c.updateStatus);
+module.exports = router;
